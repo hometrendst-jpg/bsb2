@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Site Builders | BSB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bronze: #A8916D;
+    --bronze-light: #C8AE8A;
+    --bronze-pale: #E8D9C4;
+    --bronze-dark: #7A6A52;
+    --bronze-deep: #4A3D2E;
+    --cream: #F7F4EF;
+    --cream-dark: #EDE8DF;
+    --white: #FEFCF9;
+    --text: #2A211A;
+    --text-muted: #7A6A5A;
+    --shadow: rgba(120, 90, 60, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(254,252,249,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--bronze-pale);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 30px var(--shadow); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600;
+    color: var(--bronze-dark);
+    letter-spacing: 0.04em;
+  }
+  .nav-logo-badge {
+    background: var(--bronze);
+    color: white;
+    font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.15em;
+    padding: 3px 8px; border-radius: 2px;
+  }
+
+  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--bronze);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--bronze-dark); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--bronze);
+    color: white !important;
+    padding: 9px 22px;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--bronze-dark) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    background: var(--cream);
+    overflow: hidden;
+    padding: 100px 5vw 60px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(168,145,109,0.08) 0%, transparent 70%);
+  }
+  .hero-lines {
+    position: absolute; inset: 0; overflow: hidden;
+    opacity: 0.06;
+  }
+  .hero-lines::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    border: 1px solid var(--bronze);
+  }
+  .hero-lines::after {
+    content: '';
+    position: absolute;
+    bottom: -300px; right: -300px;
+    width: 1000px; height: 1000px;
+    border-radius: 50%;
+    border: 1px solid var(--bronze);
+  }
+
+  .hero-content {
+    text-align: center;
+    max-width: 820px;
+    position: relative; z-index: 1;
+    animation: fadeUp 1s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-logo {
+    width: 130px; height: auto;
+    margin-bottom: 32px;
+    animation: fadeUp 1s 0.1s ease both;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--bronze-light);
+    color: var(--bronze);
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 20px;
+    margin-bottom: 24px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--bronze-deep);
+    margin-bottom: 20px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--bronze); }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 540px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+
+  .btn-primary {
+    background: var(--bronze);
+    color: white;
+    padding: 14px 36px;
+    border: none; border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--bronze-dark); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--bronze-dark);
+    padding: 14px 36px;
+    border: 1px solid var(--bronze-light);
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--bronze-pale); }
+
+  .hero-stats {
+    display: flex; gap: 48px; justify-content: center;
+    margin-top: 60px; padding-top: 48px;
+    border-top: 1px solid var(--bronze-pale);
+    animation: fadeUp 1s 0.6s ease both;
+  }
+  .hero-stat h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 600; color: var(--bronze);
+  }
+  .hero-stat p { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; margin-top: 4px; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 5vw; }
+  .section-label {
+    text-align: center;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--bronze);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300; color: var(--bronze-deep);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem; font-weight: 300;
+    max-width: 520px; margin: 0 auto 60px;
+    line-height: 1.8;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px; max-width: 1100px; margin: 0 auto;
+  }
+  .service-card {
+    padding: 36px 28px;
+    border: 1px solid var(--bronze-pale);
+    border-radius: 4px;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative; overflow: hidden;
+    background: var(--white);
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--bronze);
+    transition: height 0.4s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px var(--shadow); border-color: var(--bronze-light); }
+  .service-card:hover::before { height: 100%; }
+  .service-icon { font-size: 2rem; margin-bottom: 18px; }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600;
+    color: var(--bronze-dark); margin-bottom: 12px;
+  }
+  .service-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.75; font-weight: 300; }
+
+  /* ── FOUNDERS ── */
+  .founders { background: var(--cream); }
+  .founders-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px; max-width: 860px; margin: 0 auto;
+  }
+  .founder-card {
+    background: var(--white);
+    border: 1px solid var(--bronze-pale);
+    border-radius: 4px;
+    padding: 44px 36px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .founder-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px var(--shadow); }
+  .founder-avatar {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--bronze-pale), var(--bronze-light));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600; color: var(--bronze-dark);
+    margin: 0 auto 22px;
+    border: 3px solid var(--bronze-pale);
+  }
+  .founder-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 400; color: var(--bronze-deep);
+    margin-bottom: 6px;
+  }
+  .founder-role {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--bronze);
+    margin-bottom: 18px;
+  }
+  .founder-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.8; font-weight: 300; }
+  .founder-exp {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--cream);
+    border: 1px solid var(--bronze-pale);
+    padding: 8px 18px; border-radius: 20px;
+    margin-top: 20px;
+    font-size: 0.78rem; color: var(--bronze-dark); font-weight: 500;
+  }
+
+  /* ── PACKAGE ── */
+  .package { background: var(--white); }
+  .package-card {
+    max-width: 680px; margin: 0 auto;
+    background: var(--cream);
+    border: 1px solid var(--bronze-light);
+    border-radius: 8px;
+    padding: 56px 48px;
+    position: relative; overflow: hidden;
+    text-align: center;
+  }
+  .package-badge {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--bronze);
+    color: white; font-size: 0.65rem;
+    font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 14px; border-radius: 2px;
+  }
+  .package-label {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--bronze);
+    margin-bottom: 10px;
+  }
+  .package-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 400; color: var(--bronze-deep);
+    margin-bottom: 28px;
+  }
+  .price-box { margin-bottom: 36px; }
+  .price-original {
+    font-size: 1rem; color: var(--text-muted);
+    text-decoration: line-through;
+    margin-bottom: 6px;
+  }
+  .price-current {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 600;
+    color: var(--bronze);
+    line-height: 1;
+  }
+  .price-current span { font-size: 1.4rem; vertical-align: super; }
+  .price-save {
+    display: inline-block;
+    background: #e8f5e9; color: #2e7d32;
+    font-size: 0.75rem; font-weight: 600;
+    padding: 4px 14px; border-radius: 20px;
+    margin-top: 10px;
+  }
+  .package-features {
+    list-style: none;
+    text-align: left;
+    margin: 0 auto 36px;
+    max-width: 420px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .package-features li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.85rem; color: var(--text-muted); font-weight: 300;
+    line-height: 1.4;
+  }
+  .package-features li::before {
+    content: '✓';
+    color: var(--bronze); font-weight: 700; font-size: 0.8rem;
+    margin-top: 1px; flex-shrink: 0;
+  }
+  .payment-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--bronze);
+    color: white;
+    padding: 18px 42px;
+    border: none; border-radius: 4px;
+    font-family: 'Jost', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .payment-btn:hover { background: var(--bronze-dark); transform: translateY(-2px); }
+  .payment-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 14px; }
+
+  /* ── REVIEWS ── */
+  .reviews { background: var(--cream); }
+  .reviews-header {
+    text-align: center; margin-bottom: 16px;
+  }
+  .google-rating {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin-bottom: 48px;
+  }
+  .google-logo { font-size: 1.4rem; }
+  .stars { color: #FBBC04; font-size: 1.2rem; letter-spacing: 2px; }
+  .rating-text { font-size: 0.85rem; color: var(--text-muted); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px; max-width: 1100px; margin: 0 auto;
+  }
+  .review-card {
+    background: var(--white);
+    border: 1px solid var(--bronze-pale);
+    border-radius: 8px; padding: 28px 24px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .review-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px var(--shadow); }
+  .review-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .review-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--bronze-pale), var(--bronze));
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .review-name { font-weight: 600; color: var(--text); font-size: 0.9rem; }
+  .review-stars { color: #FBBC04; font-size: 0.8rem; }
+  .review-date { font-size: 0.72rem; color: var(--text-muted); }
+  .review-text { font-size: 0.87rem; color: var(--text-muted); line-height: 1.75; font-weight: 300; }
+  .google-g {
+    position: absolute; top: 16px; right: 16px;
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .google-g svg { width: 18px; height: 18px; }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--white); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 60px; max-width: 1000px; margin: 0 auto;
+    align-items: start;
+  }
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem; font-weight: 400; color: var(--bronze-deep);
+    margin-bottom: 18px;
+  }
+  .contact-info p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; font-weight: 300; margin-bottom: 32px; }
+  .contact-detail {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 16px;
+  }
+  .contact-detail-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid var(--bronze-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-detail-text { font-size: 0.85rem; color: var(--text-muted); }
+  .contact-detail-text strong { color: var(--text); display: block; font-size: 0.78rem; margin-bottom: 2px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 18px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bronze-dark); }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: var(--cream);
+    border: 1px solid var(--bronze-pale);
+    border-radius: 2px;
+    padding: 12px 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem; color: var(--text);
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--bronze); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-status { font-size: 0.85rem; padding: 10px 16px; border-radius: 4px; display: none; }
+  .form-status.success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; display: block; }
+  .form-status.error { background: #fce4ec; color: #c62828; border: 1px solid #ef9a9a; display: block; }
+
+  /* ── SOCIAL ── */
+  .social-section { background: var(--bronze-deep); padding: 60px 5vw; text-align: center; }
+  .social-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; color: var(--bronze-pale);
+    margin-bottom: 8px;
+  }
+  .social-section p { color: rgba(255,255,255,0.5); font-size: 0.88rem; margin-bottom: 36px; }
+  .social-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .social-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(168,145,109,0.4);
+    color: var(--bronze-pale);
+    padding: 14px 28px; border-radius: 4px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s;
+    letter-spacing: 0.04em;
+  }
+  .social-btn:hover { background: var(--bronze); border-color: var(--bronze); color: white; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1A130D;
+    color: rgba(255,255,255,0.4);
+    padding: 40px 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--bronze-light);
+  }
+  footer p { font-size: 0.78rem; }
+
+  /* ── CHATBOT ── */
+  #chatbot-btn {
+    position: fixed; bottom: 28px; right: 28px; z-index: 9000;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: var(--bronze);
+    border: none; cursor: pointer;
+    box-shadow: 0 8px 30px rgba(168,145,109,0.5);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    transition: transform 0.2s, background 0.2s;
+    animation: pulse 3s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 30px rgba(168,145,109,0.5); }
+    50% { box-shadow: 0 8px 40px rgba(168,145,109,0.8); }
+  }
+  #chatbot-btn:hover { transform: scale(1.1); background: var(--bronze-dark); }
+
+  #chatbot-window {
+    position: fixed; bottom: 100px; right: 28px; z-index: 9001;
+    width: 370px; height: 520px;
+    background: var(--white);
+    border: 1px solid var(--bronze-pale);
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    display: none; flex-direction: column;
+    overflow: hidden;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #chatbot-window.open { display: flex; }
+
+  .chat-header {
+    background: linear-gradient(135deg, var(--bronze-dark), var(--bronze));
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .chat-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .chat-info { flex: 1; }
+  .chat-info h4 { color: white; font-size: 0.9rem; font-weight: 600; }
+  .chat-info span { color: rgba(255,255,255,0.7); font-size: 0.72rem; }
+  .chat-online {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #4ade80; box-shadow: 0 0 6px #4ade80;
+  }
+  .chat-close {
+    background: none; border: none; color: white; cursor: pointer;
+    font-size: 1.2rem; line-height: 1;
+  }
+
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 20px;
+    display: flex; flex-direction: column; gap: 14px;
+    background: var(--cream);
+  }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--bronze-pale); border-radius: 2px; }
+
+  .msg {
+    max-width: 82%; padding: 10px 14px; border-radius: 8px;
+    font-size: 0.84rem; line-height: 1.55;
+  }
+  .msg.bot {
+    background: white; color: var(--text);
+    border: 1px solid var(--bronze-pale);
+    align-self: flex-start; border-bottom-left-radius: 2px;
+  }
+  .msg.user {
+    background: var(--bronze); color: white;
+    align-self: flex-end; border-bottom-right-radius: 2px;
+  }
+  .msg.typing { background: white; border: 1px solid var(--bronze-pale); align-self: flex-start; }
+  .typing-dots { display: flex; gap: 4px; padding: 4px 2px; }
+  .typing-dots span {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--bronze-light);
+    animation: dot-bounce 1.4s infinite ease-in-out both;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dot-bounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+  }
+
+  .chat-input-area {
+    display: flex; gap: 8px; padding: 14px 16px;
+    border-top: 1px solid var(--bronze-pale);
+    background: var(--white);
+  }
+  .chat-input {
+    flex: 1; background: var(--cream);
+    border: 1px solid var(--bronze-pale);
+    border-radius: 20px; padding: 9px 16px;
+    font-family: 'Jost', sans-serif; font-size: 0.84rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--bronze); }
+  .chat-send {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--bronze); border: none;
+    color: white; font-size: 1rem;
+    cursor: pointer; transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .chat-send:hover { background: var(--bronze-dark); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .package-features { grid-template-columns: 1fr; }
+    #chatbot-window { width: calc(100vw - 40px); right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-text">Business Site Builders</span>
+    <span class="nav-logo-badge">BSB</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#founders">About</a></li>
+    <li><a href="#package">Pricing</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <img src="Gemini_Generated_Image_fbnypcfbnypcfbny.png" alt="BSB Logo" class="hero-logo" onerror="this.style.display='none'">
+    <div class="hero-tag">⚡ Professional Web Development</div>
+    <h1>We Build Websites That<br><em>Grow Your Business</em></h1>
+    <p>From concept to launch, we craft pixel-perfect, high-performance websites that convert visitors into loyal customers.</p>
+    <div class="hero-btns">
+      <a href="#package" class="btn-primary">View Our Package</a>
+      <a href="#contact" class="btn-outline">Free Consultation</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><h3>5+</h3><p>Years Experience</p></div>
+      <div class="hero-stat"><h3>50+</h3><p>Projects Delivered</p></div>
+      <div class="hero-stat"><h3>2</h3><p>Expert Founders</p></div>
+      <div class="hero-stat"><h3>4★</h3><p>Google Rating</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What We Do</div>
+  <h2 class="section-title">Our Core Services</h2>
+  <p class="section-sub">Everything your business needs to thrive online, crafted with precision and expertise.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <h3>UI/UX Design</h3>
+      <p>Stunning, intuitive designs that captivate your audience from the first click and keep them engaged.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚙️</div>
+      <h3>Full-Stack Development</h3>
+      <p>Robust, scalable websites with powerful backends, smooth frontends, and seamless integrations.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛒</div>
+      <h3>E-Commerce Solutions</h3>
+      <p>High-converting online stores with secure payment gateways and inventory management systems.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>Mobile-First Design</h3>
+      <p>Fully responsive websites that look and perform flawlessly on every device and screen size.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚀</div>
+      <h3>SEO Optimization</h3>
+      <p>Built-in SEO best practices to ensure your website ranks higher and attracts organic traffic.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>Ongoing Support</h3>
+      <p>Post-launch maintenance, updates, and technical support to keep your website running smoothly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDERS -->
+<section class="founders" id="founders">
+  <div class="section-label">Meet the Team</div>
+  <h2 class="section-title">Our Founders</h2>
+  <p class="section-sub">Two passionate entrepreneurs with deep expertise in web development and international business.</p>
+  <div class="founders-grid">
+    <div class="founder-card">
+      <div class="founder-avatar">P</div>
+      <h3>Pradeep Raj</h3>
+      <div class="founder-role">Co-Founder & Lead Developer</div>
+      <p>Pradeep brings a sharp eye for design and rock-solid development skills to every project. His passion for clean code and user-centric design has driven BSB's technical excellence from day one.</p>
+      <div class="founder-exp">🌍 5 Years International Dropshipping Experience</div>
+    </div>
+    <div class="founder-card">
+      <div class="founder-avatar">J</div>
+      <h3>Jones</h3>
+      <div class="founder-role">Co-Founder & Business Strategist</div>
+      <p>Jones combines entrepreneurial vision with technical expertise, having navigated complex global markets. His strategic thinking ensures every website we build is aligned with real business goals.</p>
+      <div class="founder-exp">🌍 5 Years International Dropshipping Experience</div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGE -->
+<section class="package" id="package">
+  <div class="section-label">Transparent Pricing</div>
+  <h2 class="section-title">Our Launch Package</h2>
+  <p class="section-sub">Everything you need to establish a powerful online presence — at an unbeatable price.</p>
+  <div class="package-card">
+    <div class="package-badge">🔥 Limited Offer</div>
+    <div class="package-label">Complete Business Website</div>
+    <div class="package-name">The BSB Starter Package</div>
+    <div class="price-box">
+      <div class="price-original">₹7,500</div>
+      <div class="price-current"><span>₹</span>6,500</div>
+      <div class="price-save">🎉 You Save ₹1,000!</div>
+    </div>
+    <ul class="package-features">
+      <li>Full Website Development</li>
+      <li>Responsive Mobile Design</li>
+      <li>Up to 5 Custom Pages</li>
+      <li>Contact Form Integration</li>
+      <li>Basic SEO Setup</li>
+      <li>Social Media Links</li>
+      <li>Google Maps Integration</li>
+      <li>WhatsApp Chat Button</li>
+      <li>1 Month Free Support</li>
+      <li>Domain & Hosting Guide</li>
+    </ul>
+    <a href="#" onclick="handlePayment(event)" class="payment-btn">
+      💳 Pay ₹6,500 via UPI
+    </a>
+    <div class="payment-note">🔒 Secure UPI payment via GPay / PhonePe / Paytm &nbsp;|&nbsp; Receipt sent instantly</div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-label">Client Love</div>
+  <h2 class="section-title">What Our Clients Say</h2>
+  <div class="google-rating">
+    <span class="google-logo">G</span>
+    <span class="stars">★★★★☆</span>
+    <span class="rating-text"><strong>4.0 / 5</strong> · Google Reviews</span>
+  </div>
+  <div class="reviews-grid" id="reviews-grid"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Start Your Project</h2>
+  <p class="section-sub">Tell us about your business and we'll get back to you within 24 hours.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Let's Build Something Amazing Together</h3>
+      <p>Whether you're starting from scratch or redesigning your existing website, our team is ready to bring your vision to life. Reach out and let's talk!</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📧</div>
+        <div class="contact-detail-text">
+          <strong>Email</strong>
+          businesssitebuilders@gmail.com
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📱</div>
+        <div class="contact-detail-text">
+          <strong>Instagram</strong>
+          @bsb_developers
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">⏱️</div>
+        <div class="contact-detail-text">
+          <strong>Response Time</strong>
+          Within 24 hours
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🌍</div>
+        <div class="contact-detail-text">
+          <strong>Experience</strong>
+          International Dropshipping & Web Dev
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleContactForm(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="fname" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="femail" placeholder="you@example.com" required>
+      </div>
+      <div class="form-group">
+        <label>Business Name</label>
+        <input type="text" id="fbusiness" placeholder="Your business or brand name">
+      </div>
+      <div class="form-group">
+        <label>Type of Website Needed</label>
+        <select id="ftype">
+          <option value="">Select type...</option>
+          <option>Business / Portfolio</option>
+          <option>E-Commerce Store</option>
+          <option>Blog / Magazine</option>
+          <option>Landing Page</option>
+          <option>Restaurant / Food</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message / Requirements</label>
+        <textarea id="fmessage" placeholder="Tell us about your project, goals, and any specific features you need..." required></textarea>
+      </div>
+      <div class="form-status" id="form-status"></div>
+      <button type="submit" class="payment-btn" style="width:100%;justify-content:center;">
+        📨 Send Message
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<div class="social-section">
+  <h2>Follow Our Journey</h2>
+  <p>Stay updated with our latest projects, tips & behind-the-scenes content</p>
+  <div class="social-links">
+    <a href="https://www.instagram.com/bsb_developers?igsh=eGxpMXhvanYwOGs1" target="_blank" class="social-btn">
+      📸 Instagram — @bsb_developers
+    </a>
+    <a href="mailto:businesssitebuilders@gmail.com" class="social-btn">
+      📧 Email Us Directly
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Business Site Builders · BSB</div>
+  <p>© 2025 Business Site Builders. All rights reserved. | Founded by Pradeep Raj & Jones</p>
+</footer>
+
+<!-- CHATBOT -->
+<button id="chatbot-btn" title="Chat with BSB Assistant" onclick="toggleChat()">💬</button>
+<div id="chatbot-window">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-info">
+      <h4>BSB Assistant</h4>
+      <span>AI-Powered Support</span>
+    </div>
+    <div class="chat-online"></div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="msg bot">👋 Hi! I'm BSB's AI assistant. I can help you with pricing, services, or anything about Business Site Builders. What would you like to know?</div>
+  </div>
+  <div class="chat-input-area">
+    <input class="chat-input" id="chat-input" type="text" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// ── REVIEWS DATA ──
+const reviews = [
+  {
+    name: "Mariselvam K",
+    initials: "MK",
+    stars: "★★★★★",
+    date: "2 weeks ago",
+    text: "BSB team super ah website panni kuduthanga bro! Naan expect panna madhiri illama, innum nalla ah irukku. Price um reasonable, service um top. Full satisfied!"
+  },
+  {
+    name: "Kannan R",
+    initials: "KR",
+    stars: "★★★★☆",
+    date: "1 month ago",
+    text: "Bro Pradeep and Jones romba dedicated ah work pannaanga. My business website looks so professional now. Customers um compliment pannaanga. Good work guys, keep it up!"
+  },
+  {
+    name: "Adithya S",
+    initials: "AS",
+    stars: "★★★★★",
+    date: "3 weeks ago",
+    text: "Enna sollrathu bro, BSB team mind-blowing ah website create pannaanga. Mobile la um laptop la um perfect ah irukku. Value for money, no doubt. Highly recommended!"
+  },
+  {
+    name: "Arun M",
+    initials: "AM",
+    stars: "★★★★☆",
+    date: "2 months ago",
+    text: "Very professional service! Naan initially doubt paatten but result paatha wow aacheee. On time deliver pannaanga. Communication um super smooth. Thank you BSB team!"
+  },
+  {
+    name: "Kaviya T",
+    initials: "KT",
+    stars: "★★★★★",
+    date: "5 weeks ago",
+    text: "My boutique website BSB pannaanga, customer inga ah paathu directly call pannaanga now! SEO um super ah work aaguthu. 5 stars sure ah tharuvom bro, awesome work!"
+  },
+  {
+    name: "Surya P",
+    initials: "SP",
+    stars: "★★★★☆",
+    date: "6 weeks ago",
+    text: "Bro Jones clear ah explain pannaaru exactly what I need. Website ready aana udane modifications um free ah pannaanga. Overall great experience, BSB trust panna layak!"
+  }
+];
+
+function renderReviews() {
+  const grid = document.getElementById('reviews-grid');
+  grid.innerHTML = reviews.map(r => `
+    <div class="review-card">
+      <div class="google-g">
+        <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      </div>
+      <div class="review-header">
+        <div class="review-avatar">${r.initials}</div>
+        <div>
+          <div class="review-name">${r.name}</div>
+          <div class="review-stars">${r.stars}</div>
+          <div class="review-date">${r.date}</div>
+        </div>
+      </div>
+      <div class="review-text">${r.text}</div>
+    </div>
+  `).join('');
+}
+renderReviews();
+
+// ── PAYMENT / UPI ──
+function handlePayment(e) {
+  e.preventDefault();
+  const upiUrl = `upi://pay?pa=kingslyjones66@oksbi&pn=BusinessSiteBuilders&am=6500&cu=INR&tn=BSBWebsitePackage`;
+  const fallback = `https://upilink.in/pay?pa=kingslyjones66@oksbi&pn=BusinessSiteBuilders&am=6500`;
+  
+  // Try native UPI deep link
+  const link = document.createElement('a');
+  link.href = upiUrl;
+  link.click();
+
+  // Fallback after 1.5s if UPI app not opened
+  setTimeout(() => {
+    const confirmed = confirm("💳 Pay ₹6,500 via UPI\n\nUPI ID: kingslyjones66@oksbi\nAmount: ₹6,500\n\nClick OK to open UPI payment or Cancel to copy UPI ID.");
+    if (confirmed) {
+      window.open(`https://pay.google.com/gp/p/ui/pay?pa=kingslyjones66@oksbi&pn=BSB&am=6500&cu=INR`, '_blank');
+    } else {
+      navigator.clipboard.writeText('kingslyjones66@oksbi').then(() => {
+        alert("✅ UPI ID copied: kingslyjones66@oksbi\n\nPay ₹6,500 on any UPI app (GPay, PhonePe, Paytm)");
+      });
+    }
+  }, 1500);
+}
+
+// ── CONTACT FORM ──
+function handleContactForm(e) {
+  e.preventDefault();
+  const name = document.getElementById('fname').value;
+  const phone = document.getElementById('fphone').value;
+  const email = document.getElementById('femail').value;
+  const business = document.getElementById('fbusiness').value;
+  const type = document.getElementById('ftype').value;
+  const message = document.getElementById('fmessage').value;
+
+  const subject = `BSB Website Inquiry from ${name}`;
+  const body = `New Client Inquiry - Business Site Builders\n\n` +
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+    `CUSTOMER DETAILS\n` +
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+    `Full Name    : ${name}\n` +
+    `Phone        : ${phone}\n` +
+    `Email        : ${email}\n` +
+    `Business     : ${business || 'Not specified'}\n` +
+    `Website Type : ${type || 'Not specified'}\n\n` +
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+    `MESSAGE / REQUIREMENTS\n` +
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+    `${message}\n\n` +
+    `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+    `Sent via BSB Website Contact Form`;
+
+  const mailtoLink = `mailto:businesssitebuilders@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailtoLink;
+
+  const statusEl = document.getElementById('form-status');
+  statusEl.className = 'form-status success';
+  statusEl.textContent = '✅ Your email client has been opened! Please send the email to complete your inquiry. We\'ll respond within 24 hours.';
+  
+  setTimeout(() => { statusEl.style.display = 'none'; }, 6000);
+}
+
+// ── CHATBOT ──
+let chatOpen = false;
+let chatHistory = [];
+
+const BSB_SYSTEM = `You are BSB Assistant, the AI support agent for Business Site Builders (BSB) — a professional web development company in India.
+
+Key facts:
+- Company: Business Site Builders (BSB)
+- Founders: Pradeep Raj & Jones (both with 5 years international dropshipping experience)
+- Service: Full website development package
+- Package Price: ₹6,500 (discounted from ₹7,500) — saves ₹1,000
+- Package includes: Full website development, responsive design, up to 5 pages, contact form, basic SEO, social media links, Google Maps, WhatsApp button, 1 month free support
+- Email: businesssitebuilders@gmail.com
+- Instagram: @bsb_developers
+- UPI Payment: kingslyjones66@oksbi
+
+Be friendly, helpful, concise (2-4 sentences max per reply), and use occasional emojis. Always encourage users to contact BSB or get started. If unsure, invite them to email or DM on Instagram.`;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chatbot-window');
+  win.classList.toggle('open', chatOpen);
+  if (chatOpen) document.getElementById('chat-input').focus();
+}
+
+async function sendChat() {
+  const input = document.getElementById('chat-input');
+  const userText = input.value.trim();
+  if (!userText) return;
+
+  input.value = '';
+  appendMsg(userText, 'user');
+  chatHistory.push({ role: 'user', content: userText });
+
+  const typingId = appendTyping();
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 300,
+        system: BSB_SYSTEM,
+        messages: chatHistory
+      })
+    });
+    const data = await res.json();
+    removeTyping(typingId);
+
+    const reply = data.content?.[0]?.text || "I'm having trouble connecting. Please email us at businesssitebuilders@gmail.com 📧";
+    appendMsg(reply, 'bot');
+    chatHistory.push({ role: 'assistant', content: reply });
+  } catch {
+    removeTyping(typingId);
+    appendMsg("Oops! Connection issue. Please reach us at businesssitebuilders@gmail.com or DM us on Instagram @bsb_developers 📲", 'bot');
+  }
+}
+
+function appendMsg(text, role) {
+  const el = document.createElement('div');
+  el.className = `msg ${role}`;
+  el.textContent = text;
+  const container = document.getElementById('chat-messages');
+  container.appendChild(el);
+  container.scrollTop = container.scrollHeight;
+}
+
+function appendTyping() {
+  const id = 'typing-' + Date.now();
+  const el = document.createElement('div');
+  el.className = 'msg typing';
+  el.id = id;
+  el.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div>`;
+  const container = document.getElementById('chat-messages');
+  container.appendChild(el);
+  container.scrollTop = container.scrollHeight;
+  return id;
+}
+
+function removeTyping(id) {
+  document.getElementById(id)?.remove();
+}
+</script>
+</body>
+</html>
